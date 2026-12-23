@@ -1,0 +1,66 @@
+/* Addon: batch apply of a drawn cover layer + quick help. Loaded after the app CSS. */
+
+.addon-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 104px;
+  transform: translate(-50%, 12px);
+  z-index: 4000;
+  max-width: min(92vw, 620px);
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--color-dark, #051c2c);
+  color: #fff;
+  font: 500 14px/1.45 var(--font-sans, system-ui, sans-serif);
+  text-align: center;
+  box-shadow: 0 8px 28px #0a0f1433;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.addon-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+.addon-apply { white-space: nowrap; }
+.addon-apply svg { flex: none; }
+.addon-apply[disabled] { opacity: .6; cursor: progress; }
+
+/* Help dialog */
+.addon-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: #051c2cb3;
+  font-family: var(--font-sans, system-ui, sans-serif);
+}
+.addon-modal[hidden] { display: none; }
+.addon-card {
+  width: min(100%, 640px);
+  max-height: 88vh;
+  overflow: auto;
+  background: var(--color-white, #fff);
+  color: var(--color-ink, #0a0f14);
+  border-radius: 16px;
+  padding: 24px 26px 20px;
+  box-shadow: 0 24px 60px #051c2c4d;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.addon-card h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.25; font-weight: off; font-weight: 600; }
+.addon-card h3 { margin: 18px 0 4px; font-size: 16px; font-weight: 600; }
+.addon-card p { margin: 4px 0 8px; color: var(--color-ink, #0a0f14); }
+.addon-card p.addon-note { color: var(--color-muted, #5b6675); font-size: 13.5px; }
+.addon-card ol { margin: 4px 0 8px; padding-left: 22px; }
+.addon-card li { margin: 3px 0; }
+.addon-card b { font-weight: 600; }
+.addon-card kbd {
+  font: 500 12.5px var(--font-mono, ui-monospace, monospace);
+  border: 1px solid var(--color-line, #e3e7ee);
+  border-radius: 6px;
+  padding: 1px 5px;
+  background: var(--color-paper, #f7f8fa);
+}
+.addon-card-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
